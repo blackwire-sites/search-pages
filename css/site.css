@@ -1,0 +1,49 @@
+/* Page styles on top of brand/blackwire.css */
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+.crumb{font-size:15px;margin:0 0 18px}
+.crumb a{color:#5cc8ff}
+h1.q{font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:.01em}
+h2{font-size:22px;margin:36px 0 12px;color:#f4f6f8;letter-spacing:.04em;text-transform:uppercase}
+p,li{font-size:17px;line-height:1.6;color:#c9d1db}
+.answer{border-left:3px solid #1e90ff;padding:4px 0 4px 18px;margin:20px 0}
+.answer p{font-size:19px;color:#e6ebf0}
+.calc{padding:22px;margin:16px 0}
+.calc label{display:block;margin:0 0 14px;font-size:16px;color:#c9d1db}
+.calc input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;font-size:18px;
+  background:#05070b;color:#f4f6f8;border:1px solid rgba(30,144,255,.45);border-radius:6px}
+.calc input:focus{outline:2px solid #5cc8ff;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.result{margin-top:10px;padding:16px;border:1px solid rgba(92,200,255,.5);border-radius:8px;background:rgba(30,144,255,.07)}
+.result .big{font-size:30px;font-weight:700;color:#5cc8ff;margin:0}
+.result p{margin:6px 0}
+.example{font-size:16px}
+.example td,.example th{padding:6px 10px;border-bottom:1px solid rgba(30,144,255,.2);text-align:left;color:#c9d1db}
+.example{border-collapse:collapse;width:100%}
+.next{padding:22px;margin:28px 0}
+.next h2{margin-top:0}
+.small{font-size:14px;color:#8b95a1}
+.list a{color:#5cc8ff;font-size:19px}
+.list li{margin:0 0 14px}
+.bw-hero{height:auto!important;max-height:260px!important;min-height:0!important;overflow:hidden;box-sizing:border-box;padding-top:28px!important;padding-bottom:28px!important}
+.bw-hero h1{font-size:clamp(26px,6vw,44px)!important;margin:0 0 8px!important}
+@media (max-width:560px){.bw-hero{max-height:180px!important;padding-top:20px!important;padding-bottom:20px!important}}
+.bw-hero{background:var(--bw-black)!important;justify-content:center!important}
+.bw-hero .bw-logo-small{display:block;margin:0 auto 10px}
+.bw-hero .bw-tagline{margin-bottom:0}
+.bw-hero+.wrap{padding-top:16px}
+h1,h1.bw-chrome,h1.q{color:#f4f6f8;-webkit-text-fill-color:#f4f6f8;background:none;text-shadow:none}
+.rows{list-style:none;margin:20px 0;padding:0;border-top:1px solid rgba(139,149,161,.35)}
+.rows li{margin:0;padding:0;border-bottom:1px solid rgba(139,149,161,.35)}
+.rows li::before{content:none}
+.rows a{display:block;padding:16px 4px;text-decoration:none}
+.rows a:hover,.rows a:focus{background:rgba(30,144,255,.08)}
+.rows .rq{display:block;font-size:20px;font-weight:700;color:#f4f6f8;line-height:1.3}
+.rows .rd{display:block;font-size:15px;color:#8b95a1;margin-top:4px;line-height:1.45}
+.btn{display:inline-block;background:#1e90ff;color:#fff;font-size:17px;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;margin:6px 0 14px}
+.btn:hover,.btn:focus{background:#1877d6;color:#fff}
+.bw-page a.btn,.bw-page a.btn:visited,.bw-page a.btn:hover,.bw-page a.btn:focus{color:#fff;-webkit-text-fill-color:#fff}
+.also{font-size:16px;margin:4px 0}
+.also a{color:#5cc8ff}
+.example td:last-child,.example th:last-child{white-space:nowrap}
+@media print{.btn{background:none;color:#000;border:1px solid #000}.calc{display:none}body{background:#fff}p,li,td{color:#000}}

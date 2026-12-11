@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much to charge per hour to cover your costs (solo cleaner, handyman, detailer)</title>
+<meta name="description" content="A plain way to work out the lowest hourly rate that covers your costs, your pay and tax set-aside, with a free calculator.">
+<link rel="stylesheet" href="brand/blackwire.css"><link rel="stylesheet" href="css/site.css"></head>
+<body class="bw-page"><main class="wrap">
+<p class="crumb"><a href="index.html">All questions</a></p>
+<div class="bw-logo-small"></div>
+<h1 class="q bw-chrome">How much should I charge per hour to cover my costs?</h1>
+<p class="bw-tagline">For one-person cleaning, handyman and detailing businesses</p>
+<div class="answer"><p><strong>Short answer:</strong> add up what you want to take home in a year, your business costs for the year, and what you set aside for tax. Divide by the hours you can actually bill, not the hours you work. That is your floor. Charge less and you pay to work.</p></div>
+<p>The trap is the hours. A 40-hour week is not 40 paid hours. Driving, quoting, buying supplies, messages and bookkeeping eat time no client pays for. Billable hours are often well under the hours you work, so count yours for two weeks before you trust any number.</p>
+
+<h2>Free calculator</h2>
+<form class="calc bw-panel" id="f" onsubmit="return false">
+<div class="two">
+<label>Take-home pay you want per year ($)<input id="pay" type="number" inputmode="decimal" value="40000"></label>
+<label>Business costs per year ($)<input id="cost" type="number" inputmode="decimal" value="9000"><span class="small">Fuel, insurance, supplies, phone, tools, fees, vehicle upkeep.</span></label>
+<label>Hours you can bill per week<input id="hrs" type="number" inputmode="decimal" value="25"></label>
+<label>Weeks you work per year<input id="wks" type="number" inputmode="decimal" value="46"><span class="small">Leave out holidays, sick days, slow weeks.</span></label>
+<label>Set aside for tax (% of profit)<input id="tax" type="number" inputmode="decimal" value="25"><span class="small">Use your own figure. Ask a local tax adviser if unsure.</span></label>
+</div>
+<div class="result" id="out"><p>Type your numbers to see your floor rate.</p></div>
+</form>
+<noscript><p class="small">The calculator needs scripts on. Worked by hand: see the example below.</p></noscript>
+
+<h2>Worked example</h2>
+<table class="example"><tr><th>Item</th><th>Amount</th></tr>
+<tr><td>Take-home wanted</td><td>$40,000</td></tr>
+<tr><td>Profit needed before tax (40,000 ÷ 0.75)</td><td>$53,333</td></tr>
+<tr><td>Plus business costs</td><td>$9,000</td></tr>
+<tr><td>Total to bring in</td><td>$62,333</td></tr>
+<tr><td>Billable hours (25 × 46)</td><td>1,150</td></tr>
+<tr><td><strong>Floor rate</strong></td><td><strong>$54.20 an hour</strong></td></tr></table>
+<p class="small">Made-up numbers to show the method. They are not a suggested rate for your area.</p>
+
+<h2>What to do with the number</h2>
+<ul><li>If local prices are well above your floor, price near the market, not near the floor.</li>
+<li>If local prices are below your floor, raise billable hours (less driving, tighter routes) or cut costs before you cut your rate.</li>
+<li>Turn the hourly floor into job prices: floor × hours the job takes. Your yearly costs already cover supplies, so don't add them again unless you left them out.</li></ul>
+
+<section class="next bw-panel"><h2>Next step</h2>
+<p>Once you know your floor, put it on paper. The Cleaning Business Starter Kit ($12) has a price list, quote and invoice to fill in.</p>
+<a class="btn" href="https://shepinc.gumroad.com/l/jgklpp">See the Cleaning Business Starter Kit ($12)</a>
+<p class="also">Handyman? <a href="https://shepinc.gumroad.com/l/wrtroh">Handyman Business Starter Kit</a> ($12)</p>
+<p class="also">Detailer? <a href="https://shepinc.gumroad.com/l/ajojuy">Mobile Car Detailing Starter Kit</a> ($12)</p>
+<p class="also">Want it worked out for you? The <a href="https://shepinc.gumroad.com/l/zdyvv">Job Pricing Calculator</a> ($9) turns your costs and the pay you want into an hourly rate, job prices and a price list. Web pages you open on your computer.</p></section>
+</main>
+<footer class="bw-footer"><p class="small">By Blackwire. Made with AI help. Not tax, legal or financial advice.</p></footer>
+<script>
+var ids=['pay','cost','hrs','wks','tax'];function v(i){return parseFloat(document.getElementById(i).value)||0}
+function m(n){return '$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function run(){var t=v('tax')/100,h=v('hrs')*v('wks'),o=document.getElementById('out');
+if(h<=0||t>=1){o.innerHTML='<p>Enter hours, weeks and a tax % under 100.</p>';return}
+var need=v('pay')/(1-t)+v('cost'),r=need/h;
+o.innerHTML='<p class="big">'+m(r)+' an hour</p><p>Your floor. You need to bring in '+m(need)+' a year over '+h.toLocaleString()+' billed hours.</p><p>A 3-hour job at this rate: '+m(r*3)+'.</p>'}
+ids.forEach(function(i){document.getElementById(i).addEventListener('input',run)});run();
+</script></body></html>

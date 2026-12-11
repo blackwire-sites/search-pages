@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What should my minimum charge be? Small jobs for solo cleaners, handymen and detailers</title>
+<meta name="description" content="Work out the lowest price worth leaving home for, so small jobs stop costing you money. Free calculator.">
+<link rel="stylesheet" href="brand/blackwire.css"><link rel="stylesheet" href="css/site.css"></head>
+<body class="bw-page"><main class="wrap">
+<p class="crumb"><a href="index.html">All questions</a></p>
+<div class="bw-logo-small"></div>
+<h1 class="q bw-chrome">What should my minimum charge be for small jobs?</h1>
+<p class="bw-tagline">For one-person cleaning, handyman and detailing businesses</p>
+<div class="answer"><p><strong>Short answer:</strong> every visit has a fixed cost before you lift a tool: the drive, setting up, packing up and the admin. Your minimum charge is that fixed time at your hourly floor, plus the driving cost, plus the shortest real job. Anything below it, you lose money by saying yes.</p></div>
+<p>"Just one shelf" or "just the inside of the car" sound quick. But the visit takes about as long to reach and set up as a full job. A minimum charge (or a "first hour" price) fixes that without arguing over each small job.</p>
+
+<h2>Free calculator</h2>
+<form class="calc bw-panel" onsubmit="return false">
+<div class="two">
+<label>Drive time per visit, round trip (min)<input id="drv" type="number" inputmode="decimal" value="30"></label>
+<label>Set-up, pack-up, admin (min)<input id="set" type="number" inputmode="decimal" value="25"></label>
+<label>Shortest real job on site (min)<input id="job" type="number" inputmode="decimal" value="45"></label>
+<label>Miles per visit, round trip<input id="mi" type="number" inputmode="decimal" value="14"></label>
+<label>Cost per mile ($)<input id="cpm" type="number" inputmode="decimal" value="0.45"></label>
+<label>Your hourly floor ($)<input id="floor" type="number" inputmode="decimal" value="45"><span class="small"><a href="hourly-rate.html">Work it out here</a>.</span></label>
+</div>
+<div class="result" id="out"><p>Type your numbers to see your minimum charge.</p></div>
+</form>
+<noscript><p class="small">The calculator needs scripts on. Worked by hand: see the example below.</p></noscript>
+
+<h2>Worked example</h2>
+<table class="example"><tr><th>Item</th><th>Amount</th></tr>
+<tr><td>Time per visit (30 + 25 + 45 min)</td><td>100 min</td></tr>
+<tr><td>Time at floor (1.67 h × $45)</td><td>$75.00</td></tr>
+<tr><td>Driving (14 mi × $0.45)</td><td>$6.30</td></tr>
+<tr><td><strong>Minimum charge</strong></td><td><strong>$81.30</strong>, round to $85</td></tr></table>
+<p class="small">Made-up numbers to show the method. Supplies are extra.</p>
+<p class="small">Don't count costs twice: if you count driving and supplies per visit here, leave them out of the yearly costs when you work out your hourly floor.</p>
+
+<h2>Ways to word it</h2>
+<ul><li>"Minimum visit: $85, which covers up to 45 minutes of work."</li>
+<li>"Small jobs can be added to your next regular clean at the normal rate." This keeps small asks without the extra trip.</li></ul>
+
+<section class="next bw-panel"><h2>Next step</h2>
+<p>Write the minimum on your price list so clients see it before they ask. Each starter kit has an editable price list (a rate sheet in the handyman kit), a quote (an estimate for handymen) and an invoice.</p>
+<a class="btn" href="https://shepinc.gumroad.com/l/wrtroh">Get the Handyman Business Starter Kit ($12)</a>
+<p class="also">Cleaner? <a href="https://shepinc.gumroad.com/l/jgklpp">Cleaning Business Starter Kit</a> ($12)</p>
+<p class="also">Detailer? <a href="https://shepinc.gumroad.com/l/ajojuy">Mobile Car Detailing Starter Kit</a> ($12)</p>
+<p class="also">Window cleaner? <a href="https://shepinc.gumroad.com/l/dekpiq">Window Cleaning Business Starter Kit</a> ($12)</p></section>
+</main>
+<footer class="bw-footer"><p class="small">By Blackwire. Made with AI help. Not tax, legal or financial advice.</p></footer>
+<script>
+function v(i){return parseFloat(document.getElementById(i).value)||0}
+function m(n){return '$'+n.toFixed(2)}
+function run(){var mins=v('drv')+v('set')+v('job'),time=mins/60*v('floor'),car=v('mi')*v('cpm'),min=time+car;
+document.getElementById('out').innerHTML='<p class="big">'+m(min)+' minimum</p><p>'+mins+' minutes per visit ('+m(time)+') plus '+m(car)+' driving. Round up to $'+(Math.ceil(min/5)*5)+'.</p><p>That covers up to '+v('job')+' minutes of work on site.</p>'}
+['drv','set','job','mi','cpm','floor'].forEach(function(i){document.getElementById(i).addEventListener('input',run)});run();
+</script></body></html>

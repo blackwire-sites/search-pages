@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should I charge a travel fee? Working out a fair trip charge for far-away jobs</title>
+<meta name="description" content="Work out what a long drive costs you in fuel, wear and time, and the travel fee that covers it. Free calculator for solo service businesses.">
+<link rel="stylesheet" href="brand/blackwire.css"><link rel="stylesheet" href="css/site.css"></head>
+<body class="bw-page"><main class="wrap">
+<p class="crumb"><a href="index.html">All questions</a></p>
+<div class="bw-logo-small"></div>
+<h1 class="q bw-chrome">How much travel fee should I charge for a far-away job?</h1>
+<p class="bw-tagline">For mobile cleaners, handymen and detailers</p>
+<div class="answer"><p><strong>Short answer:</strong> set a free zone you are happy to drive. For a job outside it, charge for the extra miles (at your cost per mile) plus the extra driving time (at your hourly floor). Count the round trip, not one way.</p></div>
+<p>A drive costs you twice: the vehicle, and an hour you could have spent on another job. A flat price that works across town can lose money 40 minutes out. A travel fee shown up front, and explained in one line, is easier to accept than a surprise.</p>
+
+<h2>Free calculator</h2>
+<form class="calc bw-panel" onsubmit="return false">
+<div class="two">
+<label>Miles to the job, one way<input id="mi" type="number" inputmode="decimal" value="22"></label>
+<label>Free zone, miles one way<input id="zone" type="number" inputmode="decimal" value="10"></label>
+<label>Cost per mile ($)<input id="cpm" type="number" inputmode="decimal" value="0.45"><span class="small">Fuel, wear, upkeep. Use your own figure.</span></label>
+<label>Average speed (mph)<input id="mph" type="number" inputmode="decimal" value="30"></label>
+<label>Your hourly floor ($)<input id="floor" type="number" inputmode="decimal" value="45"><span class="small"><a href="hourly-rate.html">Work it out here</a>.</span></label>
+</div>
+<div class="result" id="out"><p>Type your numbers to see the travel fee.</p></div>
+</form>
+<noscript><p class="small">The calculator needs scripts on. Worked by hand: see the example below.</p></noscript>
+
+<h2>Worked example</h2>
+<table class="example"><tr><th>Item</th><th>Amount</th></tr>
+<tr><td>Extra miles, round trip ((22 − 10) × 2)</td><td>24</td></tr>
+<tr><td>Vehicle cost (24 × $0.45)</td><td>$10.80</td></tr>
+<tr><td>Extra time (24 mi ÷ 30 mph)</td><td>48 min</td></tr>
+<tr><td>Time cost (0.8 h × $45)</td><td>$36.00</td></tr>
+<tr><td><strong>Travel fee</strong></td><td><strong>$46.80</strong>, round up to $50</td></tr></table>
+<p class="small">Made-up numbers to show the method.</p>
+
+<h2>How to say it to a client</h2>
+<p>"My prices include travel up to 10 miles. You're about 22 miles out, so there's a $50 travel charge. If a neighbor books the same day, I split it between you." Short, fair, and it gives them a way to bring it down.</p>
+
+<section class="next bw-panel"><h2>Next step</h2>
+<p>Put your free zone and travel fee on your price list and quotes so it's never a surprise. The Quote and Invoice Maker ($9) gives you ready-made, editable quotes and invoices for any service business.</p>
+<a class="btn" href="https://shepinc.gumroad.com/l/uuxibk">Get the Quote and Invoice Maker ($9)</a>
+<p class="also">Detailer? <a href="https://shepinc.gumroad.com/l/ajojuy">Mobile Car Detailing Starter Kit</a> ($12)</p>
+<p class="also">Handyman? <a href="https://shepinc.gumroad.com/l/wrtroh">Handyman Business Starter Kit</a> ($12)</p>
+<p class="also">Window cleaner? <a href="https://shepinc.gumroad.com/l/dekpiq">Window Cleaning Business Starter Kit</a> ($12)</p></section>
+</main>
+<footer class="bw-footer"><p class="small">By Blackwire. Made with AI help. Not tax, legal or financial advice.</p></footer>
+<script>
+function v(i){return parseFloat(document.getElementById(i).value)||0}
+function m(n){return '$'+n.toFixed(2)}
+function run(){var o=document.getElementById('out'),x=Math.max(0,v('mi')-v('zone'))*2;
+if(x===0){o.innerHTML='<p class="big">No fee</p><p>The job is inside your free zone.</p>';return}
+if(v('mph')<=0){o.innerHTML='<p>Enter an average speed.</p>';return}
+var t=x/v('mph'),car=x*v('cpm'),time=t*v('floor'),fee=car+time;
+o.innerHTML='<p class="big">'+m(fee)+' travel fee</p><p>'+x+' extra miles round trip: '+m(car)+' for the vehicle and '+Math.round(t*60)+' minutes of your time ('+m(time)+').</p><p>Round to a number that is easy to say: '+'$'+(Math.ceil(fee/5)*5)+'.</p>'}
+['mi','zone','cpm','mph','floor'].forEach(function(i){document.getElementById(i).addEventListener('input',run)});run();
+</script></body></html>
